@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>SKILLORA AI | Prompt Library</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:24px 16px 40px;
+  background:#101014;
+  color:#f5f1e9;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.container{max-width:720px;margin:0 auto}
+.brand{
+  text-align:center;
+  padding:24px 10px 30px;
+}
+.logo{
+  color:#d6b77a;
+  font-size:13px;
+  letter-spacing:5px;
+  font-weight:bold;
+}
+h1{
+  font-size:30px;
+  letter-spacing:2px;
+  margin:16px 0 8px;
+}
+.subtitle{color:#aaa5a0;font-size:14px;line-height:1.6}
+.line{
+  width:65px;height:2px;background:#b9955b;
+  margin:22px auto;
+}
+.card{
+  background:#19191f;
+  border:1px solid #39343a;
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 12px 35px #0006;
+}
+.tag{
+  color:#d6b77a;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+h2{font-size:22px;margin:12px 0}
+.description{
+  color:#aaa5a0;
+  font-size:14px;
+  line-height:1.6;
+}
+.prompt-box{
+  background:#101014;
+  border:1px solid #39343a;
+  border-radius:10px;
+  padding:15px;
+  margin-top:22px;
+  max-height:420px;
+  overflow:auto;
+}
+pre{
+  margin:0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#e5d7c0;
+  font-size:12px;
+  line-height:1.7;
+  font-family:monospace;
+}
+.copy-button{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:16px;
+  margin-top:16px;
+  background:#c5a36c;
+  color:#17130e;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.copy-button:active{opacity:.8}
+.note{
+  text-align:center;
+  color:#aaa5a0;
+  font-size:12px;
+  margin-top:18px;
+  line-height:1.6;
+}
+.footer{
+  text-align:center;
+  color:#77727a;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:35px;
+}
+.error{text-align:center;color:#e7b6a8;padding:35px 10px}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand">
+    <div class="logo">SKILLORA AI</div>
+    <h1>PROMPT LIBRARY</h1>
+    <div class="subtitle">AI PROMPTS · INSPIRE · CREATE</div>
+    <div class="line"></div>
+    <div class="subtitle">Creative ideas. Powerful prompts. Endless possibilities.</div>
+  </header>
+
+  <main id="content"></main>
+
+  <footer class="footer">
+    CREATED WITH CREATIVITY · SKILLORA AI
+  </footer>
+</div>
+
+<script>
+const prompts = {
+  "3d-miniature-001": {
+    title: "3D Miniature Photography",
+    description: "Turn your ordinary photo into an extraordinary photorealistic 3D miniature world.",
+    prompt: String.raw`{
+  "task": "Rebuild the uploaded photo as a photorealistic 3D pop-out miniature. Keep the photo's content and replace only its presentation.",
+  "canvas": {
+    "aspect_ratio": "4:5 vertical",
+    "resolution": "1080x1350"
+  },
+  "backdrop": {
+    "type": "seamless studio wall and floor",
+    "color": "warm beige with a soft gradient",
+    "props": "none"
+  },
+  "text": {
+    "placement": "centered at the top, on the beige wall above the frame, never overlapping it",
+    "color": "dark brown",
+    "title": {
+      "content": "PHOTOGRAPHY",
+      "style": "bold uppercase sans-serif, large, very wide letter spacing"
+    },
+    "divider": "short thin horizontal line, centered below the title",
+    "subtitle": {
+      "content": ["TURNS ORDINARY SCENES INTO", "TIMELESS STORIES"],
+      "style": "small uppercase sans-serif, wide letter spacing, two centered lines"
+    },
+    "accuracy": "spell exactly as written, show once"
+  },
+  "frame": {
+    "type": "single open wooden picture frame",
+    "material": "warm brown wood with visible grain",
+    "position": "upright at the back of the base",
+    "angle": "turned slightly, left edge taller and closer than right edge",
+    "size": "about 70% of canvas width and 55% of canvas height",
+    "visible_parts": "top and two sides only, bottom hidden by the scene"
+  },
+  "inside_frame": {
+    "content": "background and distant elements of the uploaded photo",
+    "look": "realistic photograph with deep perspective"
+  },
+  "pop_out": {
+    "content": "main subject and foreground objects of the uploaded photo",
+    "placement": "in front of the frame, overlapping its lower edge, standing on the base",
+    "continuity": "ground flows seamlessly from inside the frame onto the base"
+  },
+  "base": {
+    "type": "irregular miniature island edged with thick natural rocks",
+    "width": "wider than the frame",
+    "surface": "matches the ground in the uploaded photo",
+    "details": "small elements that suit the photo's scene"
+  },
+  "camera": {
+    "view": "front, slightly elevated",
+    "framing": "entire frame and base visible",
+    "empty_space": "top 20% of canvas reserved for the text"
+  },
+  "lighting": {
+    "type": "warm golden cinematic light",
+    "shadows": "soft shadows from frame on wall and base on floor"
+  },
+  "preserve": ["face", "identity", "pose", "clothing", "objects", "original colors"],
+  "avoid": ["extra or misspelled text", "watermark", "box or shadow box", "deep side walls", "books or outside props", "cartoon look", "cropping", "extra people"]
+}`
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const promptId = params.get("id") || "3d-miniature-001";
+const selected = prompts[promptId];
+const content = document.getElementById("content");
+
+if (!selected) {
+  content.innerHTML = '<div class="error">This prompt was not found. Please check your link.</div>';
+} else {
+  content.innerHTML = `
+    <section class="card">
+      <div class="tag">FEATURED PROMPT · ${promptId}</div>
+      <h2>${selected.title}</h2>
+      <p class="description">${selected.description}</p>
+      <div class="prompt-box">
+        <pre id="promptText"></pre>
+      </div>
+      <button class="copy-button" id="copyButton">✦ COPY COMPLETE PROMPT</button>
+      <p class="note" id="copyNote">Tap the button to copy the entire prompt.<br>Then paste it into your AI image generator.</p>
+    </section>
+  `;
+  document.getElementById("promptText").textContent = selected.prompt;
+
+  document.getElementById("copyButton").addEventListener("click", async () => {
+    const button = document.getElementById("copyButton");
+    const note = document.getElementById("copyNote");
+    try {
+      await navigator.clipboard.writeText(selected.prompt);
+      button.textContent = "✓ COPIED SUCCESSFULLY";
+      note.textContent = "Your complete prompt is copied. Paste it wherever you create!";
+    } catch (error) {
+      const area = document.createElement("textarea");
+      area.value = selected.prompt;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand("copy");
+      area.remove();
+      button.textContent = copied ? "✓ COPIED SUCCESSFULLY" : "COPY NOT AVAILABLE";
+      note.textContent = copied ? "Your prompt is copied. Paste it into your AI tool!" : "Please select and copy the prompt manually.";
+    }
+    setTimeout(() => {
+      button.textContent = "✦ COPY COMPLETE PROMPT";
+    }, 2500);
+  });
+}
+</script>
+</body>
+</html>
