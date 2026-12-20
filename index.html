@@ -6,111 +6,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
 <title>SKILLORA AI | Prompt Library</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
-  padding:24px 16px 40px;
+  padding:18px 16px 30px;
   background:#101014;
   color:#f5f1e9;
   font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
 }
-.container{max-width:720px;margin:0 auto}
+
+.container{
+  max-width:680px;
+  margin:0 auto;
+}
+
 .brand{
   text-align:center;
-  padding:24px 10px 30px;
+  padding:15px 10px 22px;
+  animation:fadeUp .7s ease both;
 }
+
 .logo{
   color:#d6b77a;
-  font-size:13px;
+  font-size:12px;
   letter-spacing:5px;
   font-weight:bold;
 }
+
 h1{
-  font-size:30px;
+  font-size:27px;
   letter-spacing:2px;
-  margin:16px 0 8px;
+  margin:13px 0 7px;
 }
-.subtitle{color:#aaa5a0;font-size:14px;line-height:1.6}
+
+.subtitle{
+  color:#aaa5a0;
+  font-size:13px;
+  line-height:1.6;
+}
+
 .line{
-  width:65px;height:2px;background:#b9955b;
-  margin:22px auto;
+  width:52px;
+  height:2px;
+  background:#c5a36c;
+  margin:17px 0 15px 0;
 }
+
+.brand .line{
+  margin-left:0;
+}
+
+.brand-inner{
+  max-width:100%;
+  text-align:left;
+}
+
 .card{
-  background:#19191f;
+  background:linear-gradient(145deg,#1d1c22,#17171c);
   border:1px solid #39343a;
   border-radius:16px;
   padding:22px;
-  box-shadow:0 12px 35px #0006;
+  box-shadow:0 12px 35px #0007;
+  animation:fadeUp .8s ease both;
 }
+
 .tag{
   color:#d6b77a;
-  font-size:11px;
+  font-size:10px;
   letter-spacing:2px;
   font-weight:bold;
+  overflow-wrap:anywhere;
 }
-h2{font-size:22px;margin:12px 0}
+
+h2{
+  font-size:22px;
+  line-height:1.35;
+  margin:12px 0 7px;
+}
+
 .description{
   color:#aaa5a0;
   font-size:14px;
-  line-height:1.6;
+  line-height:1.65;
+  margin:0;
 }
+
+/* Single copy button at the top */
+.copy-button{
+  width:100%;
+  border:1px solid #d6b77a;
+  border-radius:9px;
+  padding:15px;
+  margin-top:19px;
+  background:linear-gradient(110deg,#c5a36c,#dfc18c);
+  color:#17130e;
+  font-size:13px;
+  letter-spacing:1px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease;
+  box-shadow:0 4px 16px #c5a36c25;
+}
+
+.copy-button:active{
+  transform:scale(.98);
+}
+
+.copy-button:hover{
+  box-shadow:0 5px 22px #c5a36c40;
+}
+
+.copy-button.copied{
+  background:#d8c49e;
+}
+
+/* Prompt display */
 .prompt-box{
   background:#101014;
   border:1px solid #39343a;
   border-radius:10px;
-  padding:15px;
-  margin-top:22px;
-  max-height:420px;
+  padding:16px;
+  margin-top:17px;
+  max-height:440px;
   overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#766044 #101014;
 }
+
 pre{
   margin:0;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
   color:#e5d7c0;
   font-size:12px;
-  line-height:1.7;
+  line-height:1.75;
   font-family:monospace;
 }
-.copy-button{
-  width:100%;
-  border:0;
-  border-radius:9px;
-  padding:16px;
-  margin-top:16px;
-  background:#c5a36c;
-  color:#17130e;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.copy-button:active{opacity:.8}
+
 .note{
   text-align:center;
   color:#aaa5a0;
   font-size:12px;
-  margin-top:18px;
+  margin-top:15px;
   line-height:1.6;
 }
+
 .footer{
   text-align:center;
   color:#77727a;
-  font-size:11px;
-  letter-spacing:1px;
-  margin-top:35px;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-top:27px;
+  padding:12px 0;
 }
-.error{text-align:center;color:#e7b6a8;padding:35px 10px}
+
+.error{
+  text-align:center;
+  color:#e7b6a8;
+  padding:35px 10px;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:480px){
+  body{padding:12px 13px 24px}
+  .brand{padding:13px 7px 19px}
+  h1{font-size:24px}
+  .card{padding:18px}
+  h2{font-size:20px}
+  .prompt-box{padding:13px;max-height:440px}
+  pre{font-size:11.5px}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
+
   <header class="brand">
     <div class="logo">SKILLORA AI</div>
-    <h1>PROMPT LIBRARY</h1>
-    <div class="subtitle">AI PROMPTS · INSPIRE · CREATE</div>
-    <div class="line"></div>
-    <div class="subtitle">Creative ideas. Powerful prompts. Endless possibilities.</div>
+
+    <div class="brand-inner">
+      <h1>PROMPT LIBRARY</h1>
+      <div class="subtitle">AI PROMPTS · INSPIRE · CREATE</div>
+      <div class="line"></div>
+      <div class="subtitle">
+        Creative ideas. Powerful prompts. Endless possibilities.
+      </div>
+    </div>
   </header>
 
   <main id="content"></main>
@@ -118,10 +208,12 @@ pre{
   <footer class="footer">
     CREATED WITH CREATIVITY · SKILLORA AI
   </footer>
+
 </div>
 
 <script>
 const prompts = {
+
   "3d-miniature-001": {
     title: "3D Miniature Photography",
     description: "Turn your ordinary photo into an extraordinary photorealistic 3D miniature world.",
@@ -219,46 +311,86 @@ const selected = prompts[promptId];
 const content = document.getElementById("content");
 
 if (!selected) {
-  content.innerHTML = '<div class="error">This prompt was not found. Please check your link.</div>';
+
+  content.innerHTML =
+    '<div class="error">This prompt was not found. Please check your link.</div>';
+
 } else {
+
   content.innerHTML = `
     <section class="card">
+
       <div class="tag">FEATURED PROMPT · ${promptId}</div>
+
       <h2>${selected.title}</h2>
+
       <p class="description">${selected.description}</p>
+
+      <button class="copy-button" id="copyButton">
+        ✦ COPY COMPLETE PROMPT
+      </button>
+
       <div class="prompt-box">
         <pre id="promptText"></pre>
       </div>
-      <button class="copy-button" id="copyButton">✦ COPY COMPLETE PROMPT</button>
-      <p class="note" id="copyNote">Tap the button to copy the entire prompt.<br>Then paste it into your AI image generator.</p>
+
+      <p class="note" id="copyNote">
+        Copy your complete prompt with one tap.<br>
+        Then paste it into your AI image generator.
+      </p>
+
     </section>
   `;
+
   document.getElementById("promptText").textContent = selected.prompt;
 
   document.getElementById("copyButton").addEventListener("click", async () => {
+
     const button = document.getElementById("copyButton");
     const note = document.getElementById("copyNote");
+
     try {
+
       await navigator.clipboard.writeText(selected.prompt);
+
       button.textContent = "✓ COPIED SUCCESSFULLY";
+      button.classList.add("copied");
       note.textContent = "Your complete prompt is copied. Paste it wherever you create!";
+
     } catch (error) {
+
       const area = document.createElement("textarea");
       area.value = selected.prompt;
       area.style.position = "fixed";
       area.style.opacity = "0";
+
       document.body.appendChild(area);
       area.select();
+
       const copied = document.execCommand("copy");
       area.remove();
-      button.textContent = copied ? "✓ COPIED SUCCESSFULLY" : "COPY NOT AVAILABLE";
-      note.textContent = copied ? "Your prompt is copied. Paste it into your AI tool!" : "Please select and copy the prompt manually.";
+
+      button.textContent = copied
+        ? "✓ COPIED SUCCESSFULLY"
+        : "COPY NOT AVAILABLE";
+
+      button.classList.toggle("copied", copied);
+
+      note.textContent = copied
+        ? "Your prompt is copied. Paste it into your AI tool!"
+        : "Please select and copy the prompt manually.";
+
     }
+
     setTimeout(() => {
       button.textContent = "✦ COPY COMPLETE PROMPT";
+      button.classList.remove("copied");
     }, 2500);
+
   });
+
 }
 </script>
+
 </body>
 </html>
