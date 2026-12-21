@@ -45,10 +45,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .project-card{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
 .project-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.project-art{height:166px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 30%,#fff9ed,#e8dece 68%,#d8cbb6)}
-.project-art:before,.project-art:after{content:"";position:absolute;border:1px solid rgba(142,116,72,.28);border-radius:50%;width:180px;height:180px}
-.project-art:after{width:125px;height:125px}
-.art-number{position:relative;z-index:1;font-family:Georgia,serif;font-size:47px;color:#8e7448;letter-spacing:-.05em}
+.project-art{height:220px;position:relative;overflow:hidden;background:var(--sand)}
+.project-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+
 .project-info{padding:19px}
 .project-meta{display:flex;justify-content:space-between;gap:8px;color:var(--gold-dark);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
 .project-info h3{font-family:Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;margin:10px 0 8px}
@@ -65,7 +64,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .project-panel{max-width:850px;margin:0 auto 70px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,48px);box-shadow:var(--shadow)}
 .project-panel h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,45px);font-weight:500;line-height:1.15;margin:13px 0}
 .project-description{color:var(--muted);font-size:15px;margin:0}
-.project-cover{height:190px;border-radius:17px;margin:24px 0;background:radial-gradient(circle at 30% 25%,#fff9ed,#e8dece 70%,#d8cbb6);display:grid;place-items:center;color:var(--gold-dark);font-family:Georgia,serif;font-size:58px}
+.project-cover{width:100%;height:auto;max-height:620px;object-fit:contain;display:block;border-radius:17px;margin:24px 0;background:var(--sand)}
 .prompt-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:27px 0 12px}
 .prompt-heading h2{font-family:Georgia,serif;font-weight:500;font-size:23px;margin:0}
 .copy-button{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(110deg,#b69a67,#d4bd91);color:#241e14;font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer;box-shadow:0 5px 15px rgba(142,116,72,.16);transition:transform .2s ease}
@@ -79,4 +78,4 @@ button,a{-webkit-tap-highlight-color:transparent}
 .simple-page h1{font-family:Georgia,serif;font-size:38px;font-weight:500}
 .simple-page p,.simple-page li{color:var(--muted);font-size:14px;line-height:1.8}
 @media(max-width:850px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:60px}}
-@media(max-width:600px){.site-shell{width:min(100% - 28px,var(--max))}.site-header{height:68px}.nav-links{gap:14px;font-size:12px}.header-note{display:none}.hero{padding:55px 0 35px}.hero-copy{font-size:14px}.category-grid{grid-template-columns:1fr;gap:12px}.category-card{min-height:124px;padding:20px}.section-heading{align-items:start;flex-direction:column}.project-grid{grid-template-columns:1fr}.project-art{height:145px}.project-info p{min-height:0}.project-panel{padding:21px 17px}.project-cover{height:150px}.prompt-heading{align-items:flex-start;flex-direction:column}.copy-button{width:100%}.prompt-box{font-size:11px;padding:14px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:13px}}
+@media(max-width:600px){.site-shell{width:min(100% - 28px,var(--max))}.site-header{height:68px}.nav-links{gap:14px;font-size:12px}.header-note{display:none}.hero{padding:55px 0 35px}.hero-copy{font-size:14px}.category-grid{grid-template-columns:1fr;gap:12px}.category-card{min-height:124px;padding:20px}.section-heading{align-items:start;flex-direction:column}.project-grid{grid-template-columns:1fr}.project-art{height:210px}.project-info p{min-height:0}.project-panel{padding:21px 17px}.project-cover{max-height:520px}.prompt-heading{align-items:flex-start;flex-direction:column}.copy-button{width:100%}.prompt-box{font-size:11px;padding:14px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:13px}}
