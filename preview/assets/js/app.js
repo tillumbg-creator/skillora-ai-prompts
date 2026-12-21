@@ -18,7 +18,7 @@
   }
   function card(p){
     return '<article class="project-card"><a href="'+projectUrl(p.number)+'" aria-label="Open '+esc(p.title)+'">'+
-      '<div class="project-art"><span class="art-number">'+esc(p.number)+'</span></div>'+
+      '<div class="project-art"><img src="'+base+esc(p.image||('assets/images/'+p.number+'.webp'))+'" alt="'+esc(p.title)+' preview" loading="lazy"></div>'+
       '<div class="project-info"><div class="project-meta"><span>'+esc(p.category)+'</span><span>PROJECT '+esc(p.number)+'</span></div>'+
       '<h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><span class="text-link">Explore prompt <span aria-hidden="true">→</span></span></div></a></article>';
   }
@@ -81,7 +81,7 @@
       var related=items.filter(function(x){return x.number!==p.number&&x.category===p.category;}).slice(0,3);
       app.innerHTML='<section class="project-hero"><div class="breadcrumb"><a href="'+base+'">Home</a> / <a href="'+base+'#projects-title">Projects</a> / Project '+esc(p.number)+'</div></section>'+
         '<article class="project-panel"><div class="eyebrow">'+esc(p.category)+' · PROJECT '+esc(p.number)+'</div><h1>'+esc(p.title)+'</h1><p class="project-description">'+esc(p.description)+'</p>'+
-        '<div class="project-cover" aria-label="Project '+esc(p.number)+' preview artwork">'+esc(p.number)+'</div>'+
+        '<img class="project-cover" src="'+base+esc(p.image||('assets/images/'+p.number+'.webp'))+'" alt="'+esc(p.title)+' preview artwork">'+
         '<div class="prompt-heading"><h2>Complete AI prompt</h2><button class="copy-button" id="copy-prompt" type="button">✦ COPY COMPLETE PROMPT</button></div>'+
         '<pre class="prompt-box" id="prompt-content"></pre><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></article>'+
         (related.length?'<section class="related"><div class="eyebrow">Keep exploring</div><h2>Related projects</h2><div class="project-grid">'+related.map(card).join("")+'</div></section>':"");
