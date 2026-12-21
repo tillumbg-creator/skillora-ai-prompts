@@ -18,7 +18,7 @@
   }
   function card(p){
     return '<article class="project-card"><a href="'+projectUrl(p.number)+'" aria-label="Open '+esc(p.title)+'">'+
-      '<div class="project-art"><img src="'+base+esc(p.image||('assets/images/'+p.number+'.webp'))+'" alt="'+esc(p.title)+' preview" loading="lazy"></div>'+
+      '<div class="project-art"><img src="'+base+esc(p.image||('preview/assets/images/'+p.number+'.webp'))+'" alt="'+esc(p.title)+' preview" loading="lazy"></div>'+
       '<div class="project-info"><div class="project-meta"><span>'+esc(p.category)+'</span><span>PROJECT '+esc(p.number)+'</span></div>'+
       '<h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><span class="text-link">Explore prompt <span aria-hidden="true">→</span></span></div></a></article>';
   }
@@ -81,7 +81,7 @@
       var related=items.filter(function(x){return x.number!==p.number&&x.category===p.category;}).slice(0,3);
       app.innerHTML='<section class="project-hero"><div class="breadcrumb"><a href="'+base+'">Home</a> / <a href="'+base+'#projects-title">Projects</a> / Project '+esc(p.number)+'</div></section>'+
         '<article class="project-panel"><div class="eyebrow">'+esc(p.category)+' · PROJECT '+esc(p.number)+'</div><h1>'+esc(p.title)+'</h1><p class="project-description">'+esc(p.description)+'</p>'+
-        '<img class="project-cover" src="'+base+esc(p.image||('assets/images/'+p.number+'.webp'))+'" alt="'+esc(p.title)+' preview artwork">'+
+        '<img class="project-cover" src="'+base+esc(p.image||('preview/assets/images/'+p.number+'.webp'))+'" alt="'+esc(p.title)+' preview artwork">'+
         '<div class="prompt-heading"><h2>Complete AI prompt</h2><div class="prompt-actions"><button class="howto-button" id="howto-open" type="button">ⓘ HOW TO USE</button><button class="copy-button" id="copy-prompt" type="button">✦ COPY COMPLETE PROMPT</button></div></div>'+
         '<pre class="prompt-box" id="prompt-content"></pre><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></article>'+
         '<div class="howto-overlay" id="howto-overlay" hidden><section class="howto-dialog" role="dialog" aria-modal="true" aria-labelledby="howto-title"><button class="howto-close" id="howto-close" type="button" aria-label="Close instructions">×</button><div class="eyebrow">A quick guide</div><h2 id="howto-title">How to use this prompt</h2><ol id="howto-list"></ol></section></div>'+
