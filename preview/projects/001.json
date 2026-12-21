@@ -16,5 +16,17 @@
     "use ChatGPT and its image- generation feature. Copy the prompt and use it to create your 3D miniature image.",
     "If the result does not match our sample design, upload two images to ChatGPT in this order: first, upload our Reference image as the design reference; second, upload your own photo that you want to transform.",
     "Tell ChatGPT: \"Use the first image only as the design and layout reference. Use the second image as the actual photo to transform. Recreate the second image in the style and composition of the first image, while preserving the person's identity, face, pose and clothing"
-  ]
+  ],
+  "instructionsTranslations": {
+    "te": [
+      "ChatGPT mari daani image-generation feature ni use cheyandi. Prompt ni copy chesi mee 3D miniature image ni create cheyandi.",
+      "Result maa sample design laaga raakapotey, ChatGPT lo rendu images ni ee order lo upload cheyandi: munduga maa Reference image ni design reference ga upload cheyandi; tarvata meeru transform cheyaalanukune mee photo ni upload cheyandi.",
+      "ChatGPT ki ila cheppandi: “First image ni design mariyu layout reference ga maatrame use cheyyi. Second image ni transform cheyaalsina actual photo ga use cheyyi. Person identity, face, pose mariyu clothing ni preserve chestu, second image ni first image style mariyu composition lo recreate cheyyi"
+    ],
+    "hi": [
+      "ChatGPT aur uske image-generation feature ka use karein. Prompt copy karke apni 3D miniature image banayein.",
+      "Agar result hamare sample design jaisa nahi hai, toh ChatGPT mein do images isi order mein upload karein: pehle hamari Reference image ko design reference ke roop mein; phir apni woh photo jise aap transform karna chahte hain.",
+      "ChatGPT se kahein: “Pehli image ko sirf design aur layout reference ke roop mein use karein. Doosri image ko transform karne ke liye asli photo ke roop mein use karein. Vyakti ki identity, face, pose aur clothing ko preserve karte hue doosri image ko pehli image ki style aur composition mein recreate karein"
+    ]
+  }
 }
