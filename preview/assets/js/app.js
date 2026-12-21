@@ -82,11 +82,21 @@
       app.innerHTML='<section class="project-hero"><div class="breadcrumb"><a href="'+base+'">Home</a> / <a href="'+base+'#projects-title">Projects</a> / Project '+esc(p.number)+'</div></section>'+
         '<article class="project-panel"><div class="eyebrow">'+esc(p.category)+' · PROJECT '+esc(p.number)+'</div><h1>'+esc(p.title)+'</h1><p class="project-description">'+esc(p.description)+'</p>'+
         '<img class="project-cover" src="'+base+esc(p.image||('assets/images/'+p.number+'.webp'))+'" alt="'+esc(p.title)+' preview artwork">'+
-        '<div class="prompt-heading"><h2>Complete AI prompt</h2><button class="copy-button" id="copy-prompt" type="button">✦ COPY COMPLETE PROMPT</button></div>'+
+        '<div class="prompt-heading"><h2>Complete AI prompt</h2><div class="prompt-actions"><button class="copy-button" id="copy-prompt" type="button">✦ COPY COMPLETE PROMPT</button><button class="howto-button" id="howto-open" type="button">ⓘ HOW TO USE</button></div></div>'+
         '<pre class="prompt-box" id="prompt-content"></pre><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></article>'+
+        '<div class="howto-overlay" id="howto-overlay" hidden><section class="howto-dialog" role="dialog" aria-modal="true" aria-labelledby="howto-title"><button class="howto-close" id="howto-close" type="button" aria-label="Close instructions">×</button><div class="eyebrow">A quick guide</div><h2 id="howto-title">How to use this prompt</h2><ol id="howto-list"></ol></section></div>'+
         (related.length?'<section class="related"><div class="eyebrow">Keep exploring</div><h2>Related projects</h2><div class="project-grid">'+related.map(card).join("")+'</div></section>':"");
       document.getElementById("prompt-content").textContent=p.prompt;
       document.getElementById("copy-prompt").addEventListener("click",function(e){copyPrompt(p.prompt,e.currentTarget,document.getElementById("copy-status"));});
+      var overlay=document.getElementById("howto-overlay"),openGuide=document.getElementById("howto-open"),closeGuide=document.getElementById("howto-close");
+      var steps=Array.isArray(p.instructions)?p.instructions:[];
+      document.getElementById("howto-list").innerHTML=steps.map(function(step){return "<li>"+esc(step)+"</li>";}).join("");
+      if(steps.length){openGuide.addEventListener("click",function(){overlay.hidden=false;closeGuide.focus();});}
+      else{openGuide.hidden=true;}
+      function closeHowto(){overlay.hidden=true;openGuide.focus();}
+      closeGuide.addEventListener("click",closeHowto);
+      overlay.addEventListener("click",function(e){if(e.target===overlay)closeHowto();});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!overlay.hidden)closeHowto();});
     }catch(e){
       app.innerHTML='<div class="simple-page"><div class="eyebrow">Project unavailable</div><h1>We couldn’t find this prompt.</h1><p>'+esc(e.message)+'</p><a class="text-link" href="'+base+'">Return to the SKILLORA AI homepage →</a></div>';
     }
