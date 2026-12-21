@@ -1,0 +1,29 @@
+[
+  {
+    "number": "002",
+    "title": "Vintage Scrapbook Collage",
+    "category": "AI Photo Prompts",
+    "description": "Create a dreamy Pinterest-inspired vintage scrapbook collage from your photo.",
+    "legacyId": "vintage-scrapbook-002",
+    "keywords": [
+      "vintage",
+      "scrapbook",
+      "collage",
+      "Pinterest",
+      "portrait"
+    ]
+  },
+  {
+    "number": "001",
+    "title": "3D Miniature Photography",
+    "category": "AI Photo Prompts",
+    "description": "Turn your ordinary photo into an extraordinary photorealistic 3D miniature world.",
+    "legacyId": "3d-miniature-001",
+    "keywords": [
+      "3D miniature",
+      "photorealistic",
+      "pop-out photography",
+      "miniature world"
+    ]
+  }
+]

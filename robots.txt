@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tillumbg-creator.github.io/skillora-ai-prompts/sitemap.xml
