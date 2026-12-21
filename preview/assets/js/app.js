@@ -90,7 +90,19 @@
       document.getElementById("copy-prompt").addEventListener("click",function(e){copyPrompt(p.prompt,e.currentTarget,document.getElementById("copy-status"));});
       var overlay=document.getElementById("howto-overlay"),openGuide=document.getElementById("howto-open"),closeGuide=document.getElementById("howto-close");
       var steps=Array.isArray(p.instructions)?p.instructions:[];
-      document.getElementById("howto-list").innerHTML=steps.map(function(step){return "<li>"+esc(step)+"</li>";}).join("");
+      var languageOptions={en:"English",te:"Telugu (English letters)",hi:"Hindi (English letters)"};
+      var translations=p.instructionsTranslations||{};
+      var languageBar=document.createElement("div");
+      languageBar.className="howto-language";
+      languageBar.innerHTML='<label for="howto-language-select">Language</label><select id="howto-language-select"><option value="en">English</option><option value="te">Telugu (English letters)</option><option value="hi">Hindi (English letters)</option></select>';
+      document.querySelector(".howto-dialog").insertBefore(languageBar,document.getElementById("howto-list"));
+      var languageSelect=document.getElementById("howto-language-select");
+      function renderInstructions(language){
+        var translated=language==="en"?steps:(translations[language]||steps);
+        document.getElementById("howto-list").innerHTML=translated.map(function(step){return "<li>"+esc(step)+"</li>";}).join("");
+      }
+      languageSelect.addEventListener("change",function(){renderInstructions(languageSelect.value);});
+      renderInstructions("en");
       if(steps.length){openGuide.addEventListener("click",function(){overlay.hidden=false;closeGuide.focus();});}
       else{openGuide.hidden=true;}
       function closeHowto(){overlay.hidden=true;openGuide.focus();}
