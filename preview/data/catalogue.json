@@ -11,7 +11,8 @@
       "collage",
       "Pinterest",
       "portrait"
-    ]
+    ],
+    "image": "assets/images/002.webp"
   },
   {
     "number": "001",
@@ -24,6 +25,7 @@
       "photorealistic",
       "pop-out photography",
       "miniature world"
-    ]
+    ],
+    "image": "assets/images/001.webp"
   }
 ]
