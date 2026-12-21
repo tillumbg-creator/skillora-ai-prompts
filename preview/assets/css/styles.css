@@ -79,3 +79,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 .simple-page p,.simple-page li{color:var(--muted);font-size:14px;line-height:1.8}
 @media(max-width:850px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:60px}}
 @media(max-width:600px){.site-shell{width:min(100% - 28px,var(--max))}.site-header{height:68px}.nav-links{gap:14px;font-size:12px}.header-note{display:none}.hero{padding:55px 0 35px}.hero-copy{font-size:14px}.category-grid{grid-template-columns:1fr;gap:12px}.category-card{min-height:124px;padding:20px}.section-heading{align-items:start;flex-direction:column}.project-grid{grid-template-columns:1fr}.project-art{height:210px}.project-info p{min-height:0}.project-panel{padding:21px 17px}.project-cover{max-height:520px}.prompt-heading{align-items:flex-start;flex-direction:column}.copy-button{width:100%}.prompt-box{font-size:11px;padding:14px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:13px}}
+
+
+/* Project-specific How to Use guide */
+.prompt-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.howto-button{border:1px solid #d9c9aa;border-radius:999px;padding:12px 16px;background:#fffefa;color:#705a35;font-size:11px;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.howto-button:hover{background:#f3eee4;border-color:#b69a67}
+.howto-overlay{position:fixed;inset:0;z-index:1000;background:rgba(35,31,24,.48);display:grid;place-items:center;padding:20px}
+.howto-overlay[hidden]{display:none}
+.howto-dialog{position:relative;width:min(100%,510px);max-height:min(80vh,680px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 24px 70px rgba(25,20,12,.22)}
+.howto-dialog h2{font-family:Georgia,serif;font-size:27px;font-weight:500;margin:8px 38px 18px 0}
+.howto-dialog ol{margin:0;padding-left:23px;color:#625d52}
+.howto-dialog li{padding:0 0 12px 5px;font-size:14px;line-height:1.7}
+.howto-dialog li:last-child{padding-bottom:0}
+.howto-close{position:absolute;right:17px;top:14px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fffefa;color:var(--ink);font-size:23px;line-height:1;cursor:pointer}
+@media(max-width:600px){.prompt-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.prompt-actions .copy-button,.prompt-actions .howto-button{width:100%;padding:12px 9px;font-size:10px}.howto-dialog{padding:25px 21px}}
