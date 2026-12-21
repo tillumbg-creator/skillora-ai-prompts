@@ -94,3 +94,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .howto-dialog li:last-child{padding-bottom:0}
 .howto-close{position:absolute;right:17px;top:14px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fffefa;color:var(--ink);font-size:23px;line-height:1;cursor:pointer}
 @media(max-width:600px){.prompt-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.prompt-actions .copy-button,.prompt-actions .howto-button{width:100%;padding:12px 9px;font-size:10px}.howto-dialog{padding:25px 21px}}
+
+/* How to Use language selector */
+.howto-language{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.howto-language label{font-size:12px;font-weight:700;color:var(--muted)}
+.howto-language select{min-width:190px;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:9px 34px 9px 13px;background:#fffefa;color:var(--ink);font:inherit;font-size:12px;outline:none}
+.howto-language select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,154,103,.12)}
+@media(max-width:600px){.howto-language{align-items:flex-start;flex-direction:column;gap:6px}.howto-language select{width:100%}}
