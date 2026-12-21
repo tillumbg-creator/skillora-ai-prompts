@@ -18,5 +18,19 @@
     "Upload your own photo first as Image 1. Upload the design reference second as Image 2.",
     "Copy the complete Prompt and paste it into the Prompt box.",
     "If the result still doesn't match our reference image, try using Google Gemini with Nano Banana for better results."
-  ]
+  ],
+  "instructionsTranslations": {
+    "te": [
+      "Start cheyadaniki mundu rendu images ready ga pettukondi: Image 1 mee own photo, Image 2 scrapbook design reference.",
+      "Mee photo ni munduga Image 1 ga upload cheyandi. Design reference ni tarvata Image 2 ga upload cheyandi.",
+      "Complete Prompt ni copy chesi Prompt box lo paste cheyandi.",
+      "Result inka maa reference image laaga raakapotey, better results kosam Google Gemini tho Nano Banana try cheyandi."
+    ],
+    "hi": [
+      "Shuru karne se pehle do images taiyar rakhein: Image 1 aapki apni photo hai aur Image 2 scrapbook design reference hai.",
+      "Apni photo ko pehle Image 1 ke roop mein upload karein. Design reference ko uske baad Image 2 ke roop mein upload karein.",
+      "Poora Prompt copy karke Prompt box mein paste karein.",
+      "Agar result ab bhi hamari reference image jaisa nahi hai, toh behtar result ke liye Google Gemini ke saath Nano Banana try karein."
+    ]
+  }
 }
